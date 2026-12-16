@@ -23,7 +23,7 @@ OWNER  = None
 
 PALETTE = dict(bg="#131416", ink="#f3f2ef", paper="#e9e7e2", text="#17181a", brand="#2b2d30", accent="#f26a1b", muted="#686b6f")
 FONTS   = dict(display="Big Shoulders Display", body="Inter")
-LOGO_SVG = '<svg viewBox="0 0 602 501" width="602" height="501" role="img" aria-label="M &amp; M Construction Experts LLC"><image href="img/logo-w.png" width="602" height="501"/></svg>'
+LOGO_SVG = '<svg viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="M &amp; M Construction Experts LLC"><image href="img/logo-w.png" width="900" height="486"/></svg>'
 
 HERO    = "p01"
 ABOUT_PHOTO = "p08"

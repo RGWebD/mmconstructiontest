@@ -113,7 +113,7 @@ OUT = "site"
 os.makedirs(OUT + "/assets", exist_ok=True)
 if os.path.isdir("img"): shutil.copytree("img", OUT + "/img", dirs_exist_ok=True)
 for f in ["site.css", "site.js"]: shutil.copy("src/" + f, OUT + "/assets/" + f)
-fav = LOGO_SVG or f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{PALETTE["brand"]}"/><text x="32" y="44" font-family="Arial Black,sans-serif" font-size="34" text-anchor="middle" fill="{PALETTE["ink"]}">{E(SHORT[0])}</text></svg>'
+fav = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{PALETTE["brand"]}"/><text x="32" y="44" font-family="Arial Black,sans-serif" font-size="34" text-anchor="middle" fill="{PALETTE["ink"]}">{E(SHORT[0])}</text></svg>'
 open(OUT + "/assets/favicon.svg", "w").write(fav)
 for f, h in pages.items():
     if f == "404.html":  # absolute paths so it works at any depth
