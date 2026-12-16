@@ -17,7 +17,7 @@ def img(k, sizes="(max-width:800px) 94vw, 46vw", eager=False, alt=None, cls=""):
     srcset = ", ".join(f"img/{k}-{w}.webp {w}w" for w in d.get("widths", [800, 1600]))
     big = d.get("widths", [800, 1600])[-1]
     a = E(alt if alt is not None else d.get("alt", ""))
-    lz = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    lz = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async" fetchpriority="low"'
     return (f'<img class="{cls}" src="img/{k}-{big}.webp" srcset="{srcset}" sizes="{sizes}" '
             f'width="{d["w"]}" height="{d["h"]}" alt="{a}" {lz}>')
 
@@ -67,6 +67,7 @@ def head(title, desc, path, schema):
 <link rel="icon" href="assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fam}&display=swap" rel="stylesheet">
 <style>:root{{{pal};--fd:"{f["display"]}",Impact,sans-serif;--fb:"{f["body"]}",system-ui,sans-serif}}</style>
+{(lambda d: f'<link rel="preload" as="image" href="img/{HERO}-{d["widths"][-1]}.webp" imagesrcset="' + ", ".join(f"img/{HERO}-{w}.webp {w}w" for w in d["widths"]) + '" imagesizes="100vw" fetchpriority="high">')(DIMS.get(HERO, {"widths": [800, 1600]})) if path == "index.html" else ""}
 <link rel="stylesheet" href="assets/site.css">
 {"".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)}
 </head><body><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>'''

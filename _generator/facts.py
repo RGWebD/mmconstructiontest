@@ -23,11 +23,11 @@ OWNER  = None
 
 PALETTE = dict(bg="#131416", ink="#f3f2ef", paper="#e9e7e2", text="#17181a", brand="#2b2d30", accent="#f26a1b", muted="#686b6f")
 FONTS   = dict(display="Big Shoulders Display", body="Inter")
-LOGO_SVG = '<svg viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="M &amp; M Construction Experts LLC"><image href="img/logo-w.png" width="900" height="486"/></svg>'
+LOGO_SVG = '<svg viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="M &amp; M Construction Experts LLC"><image href="img/logo-w.webp" width="900" height="486"/></svg>'
 
 HERO    = "p01"
 ABOUT_PHOTO = "p08"
-GALLERY = ["p20","p05","p04","p07","p10","p14","p16","p17","p18","p19","p11","p12","p15","p21","p09","p03","p02","p06","p13"]
+GALLERY = ["p20","p05","p04","p07","p14","p16","p17","p18","p19","p11","p12","p15","p21","p09","p03","p02","p06","p13"]
 
 SERVICE_PAGES = False
 SERVICES = [
@@ -82,8 +82,8 @@ SIGNATURE_HTML = '''<section class="sec mm-pour" aria-labelledby="mm-pour-h"><di
 <p>One real driveway, same spot, before and after our crew: a worn gravel drive turned into a finished driveway framed in new concrete borders.</p>
 <ol class="mm-stages" aria-label="How a pour comes together"><li data-at="0"><b>01</b>Form it up</li><li data-at="34"><b>02</b>Reinforce</li><li data-at="62"><b>03</b>Pour</li><li data-at="88"><b>04</b>Finish</li></ol>
 <div class="row"><a class="btn mag" href="tel:+19047389246"><span class="lbl">Call (904) 738-9246</span></a><a class="btn btn-ghost" href="sms:+19047389246"><span class="lbl">Text Mike</span></a></div></div>
-<div class="mm-ba rv" data-ba style="--x:50%"><img class="mm-ba-before" src="img/b01-800.webp" width="800" height="1109" alt="Gravel driveway before the job" loading="eager" decoding="async">
-<div class="mm-ba-after"><img src="img/b02-800.webp" width="800" height="1344" alt="Finished driveway with new concrete borders" loading="eager" decoding="async"></div>
+<div class="mm-ba rv" data-ba style="--x:50%"><img class="mm-ba-before" src="img/b01-800.webp" width="800" height="1109" alt="Gravel driveway before the job" loading="lazy" decoding="async">
+<div class="mm-ba-after"><img src="img/b02-800.webp" width="800" height="1344" alt="Finished driveway with new concrete borders" loading="lazy" decoding="async"></div>
 <span class="mm-tag mm-tag-b" aria-hidden="true">Before</span><span class="mm-tag mm-tag-a" aria-hidden="true">After</span>
 <span class="mm-screed" aria-hidden="true"><i></i></span>
 <input class="mm-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after"></div>

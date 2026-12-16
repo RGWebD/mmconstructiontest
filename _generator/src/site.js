@@ -3,17 +3,30 @@
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
 if(!RM)root.classList.add('js');
 /* opening (home only, once per session, click/Esc/any key skips) */
-const it=$('.intro');if(it){let seen=false;try{seen=sessionStorage.getItem('rgIntro')}catch(e){}
- if(RM||seen)it.remove();else{try{sessionStorage.setItem('rgIntro','1')}catch(e){}it.hidden=false;document.body.style.overflow='hidden';let done=false;
-  const end=()=>{if(done)return;done=true;it.classList.add('go');setTimeout(()=>{it.remove();document.body.style.overflow=''},1150)};
-  const t=setTimeout(end,1500);const skip=()=>{clearTimeout(t);end()};it.addEventListener('click',skip);addEventListener('keydown',skip,{once:true})}}
+const it=$('.intro');let introActive=false;const heroImg=$('.hero-bg img');
+const heroReady=heroImg?(heroImg.decode?heroImg.decode().catch(()=>{}):Promise.resolve()):Promise.resolve();
+if(it){let seen=false;try{seen=sessionStorage.getItem('rgIntro')}catch(e){}
+ if(RM||seen){it.remove();document.dispatchEvent(new Event('intro:done'))}else{introActive=true;try{sessionStorage.setItem('rgIntro','1')}catch(e){}it.hidden=false;document.body.style.overflow='hidden';root.classList.add('intro-on');
+  let done=false,skipped=false,gone=false;const t0=performance.now();
+  const finish=()=>{if(gone)return;gone=true;it.style.display='none';it.remove();document.body.style.overflow='';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{root.classList.remove('intro-on');document.dispatchEvent(new Event('intro:done'))}))};
+  const wipe=()=>{if(done)return;done=true;it.classList.add('go');let ended=false;
+    const onEnd=e=>{if(ended||e.target!==it.querySelector('.intro-a'))return;ended=true;finish()};
+    it.addEventListener('transitionend',onEnd);it.addEventListener('animationend',onEnd);
+    setTimeout(finish,1150)};
+  const end=()=>{if(done)return;clearTimeout(t);
+    const cap=new Promise(r=>setTimeout(r,skipped?600:Math.max(0,9000-(performance.now()-t0))));
+    Promise.race([heroReady,cap]).then(wipe)};
+  const t=setTimeout(end,1500);const skip=()=>{skipped=true;end()};it.addEventListener('click',skip);addEventListener('keydown',skip,{once:true})}}
 $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
 /* split text */
 $$('.split').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3&&c.textContent.trim()){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach((t,i)=>{if(/^\s+$/.test(t)||!t){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.transitionDelay=(i*0.03)+'s';w.append(s);f.append(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h)});
 /* reveals + counters */
 const count=el=>{const to=parseFloat(el.dataset.to),dec=(el.dataset.to.split('.')[1]||'').length;if(RM){el.textContent=el.dataset.to;return}const t0=performance.now(),d=1600;const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step);else el.textContent=el.dataset.to};requestAnimationFrame(step)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('.count',e.target).forEach(count);io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('.rv,.split,.stat').forEach(e=>RM?(e.classList.add('in'),$$('.count',e).forEach(count)):io.observe(e));
+$$('.rv,.split,.stat').forEach(e=>{if(RM){e.classList.add('in');$$('.count',e).forEach(count);return}
+  if(introActive&&e.closest('.hero')){document.addEventListener('intro:done',()=>io.observe(e),{once:true});return}
+  io.observe(e)});
 /* nav, progress, parallax */
 const nav=$('.nav'),par=$('[data-par]'),tl=$('[data-tl]');
 const onS=()=>{const y=scrollY,h=root.scrollHeight-innerHeight;root.style.setProperty('--p',h>0?y/h:0);nav&&nav.classList.toggle('is-solid',y>60);if(tl){const r=tl.getBoundingClientRect();tl.style.setProperty('--tl',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)))}if(par&&!RM&&y<innerHeight*1.2)par.style.transform=`translate3d(0,${y*0.25}px,0)`};

@@ -5,7 +5,13 @@ from kit import *
 def doc(path, title, desc, body, schema=(), crumb=None):
     page_reset()
     sch = [biz_schema()] + list(schema) + ([crumbs([("Home", "")] + crumb)] if crumb else [])
-    return head(title, desc, path, sch) + header(path) + f'<main id="main">{body}</main>' + footer()
+    hold = ("""<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('rgIntro'))return}catch(e){}
+const held=[];const hold=img=>{if(img.dataset.held||!img.hasAttribute('src')||img.closest('.hero'))return;img.dataset.held=1;if(img.hasAttribute('srcset')){img.dataset.hs=img.getAttribute('srcset');img.removeAttribute('srcset')}img.dataset.hsrc=img.getAttribute('src');img.removeAttribute('src');held.push(img)};
+const mo=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.tagName==='IMG'&&n.getAttribute('loading')==='lazy')hold(n);n.querySelectorAll&&n.querySelectorAll('img[loading=lazy]').forEach(hold)}});
+mo.observe(document.documentElement,{childList:true,subtree:true});let released=false;
+const rel=()=>{if(released)return;released=true;mo.disconnect();held.forEach(i=>{if(i.dataset.hs)i.setAttribute('srcset',i.dataset.hs);i.setAttribute('src',i.dataset.hsrc)})};
+document.addEventListener('intro:done',rel,{once:true});addEventListener('load',()=>setTimeout(rel,1500));setTimeout(rel,12000)})();</script>""" if path == "index.html" and INTRO else "")
+    return (head(title, desc, path, sch) + hold + header(path) + f'<main id="main">{body}</main>' + footer())
 
 def home():
     hero = f'''<section class="hero"><div class="hero-bg" data-par>{img(HERO, "100vw", eager=True, alt="")}</div><div class="hero-shade"></div>
@@ -34,17 +40,30 @@ def review_band():
     link = f'<a class="btn btn-ghost" href="{MAPS}" target="_blank" rel="noopener">{ic("google")}<span class="lbl">Read all reviews on Google</span></a>'
     return f'<section class="sec"><div class="wrap">{sec_h("Reviews", "What customers say")}<div class="car" data-car>{slides}</div><div class="row">{link}</div></div></section>'
 
+BANDS = {}  # set per build below if wanted
+def photo_band(k, kicker, title, text=""):
+    return f'''<section class="pband"><div class="pband-bg" data-par2>{img(k, "100vw", alt="")}</div><div class="pband-shade"></div>
+<div class="wrap pband-in rv"><p class="kicker">{kicker}</p><h2 class="split">{title}</h2>{f"<p>{text}</p>" if text else ""}</div></section>'''
+
+def tape_strip(words):
+    return f'<div class="marq marq-tape" aria-hidden="true"><div class="marq-t">{"".join(f"<span>{E(w)}</span>" for w in words*4)}</div></div>'
+
 def services():
-    used = []
+    tones = ["tone-light", "tone-dark", "tone-orange", "tone-tex", "tone-light"]
     secs = ""
-    for i, s in enumerate(SERVICES):
-        inc = "".join(f"<li>{ic('check')}<span>{E(x)}</span></li>" for x in s.get("includes", []))
-        secs += f'''<section class="svc rv" id="{s["slug"]}"><div class="svc-ph">{img(s["photo"], alt=s["name"])}</div><div class="svc-tx">
-<h2>{E(s["name"])}</h2>{"".join(f"<p>{E(p)}</p>" for p in s.get("body", []))}{f"<ul class=inc>{inc}</ul>" if inc else ""}
-{btn("Learn more", s["slug"]+".html", "arrow", "btn btn-ghost") if SERVICE_PAGES else btn("Call "+PHONE, TEL, "phone", "btn")}</div></section>'''
-    hero_k = next((k for k in [ABOUT_PHOTO] + GALLERY if k not in [s["photo"] for s in SERVICES]), ABOUT_PHOTO)
-    body = phero("Services", "What we do", f"{E(SHORT)} services in {E(CITY)}, {REGION}.", hero_k) + f'<div class="wrap svcs">{secs}</div>' + cta_band()
-    sch = [{"@context": "https://schema.org", "@type": "Service", "name": s["name"], "description": s["short"], "provider": {"@type": TYPE, "name": NAME}} for s in SERVICES]
+    bands = {1: photo_band("p01", "Driveways &amp; sidewalks", "Fresh concrete, clean edges.", "Residential driveways, walkways and extensions across Clay, Duval and St. Johns."),
+             3: photo_band("p20", "Slabs &amp; flatwork", "Formed up, reinforced, ready to pour.", "Proper preparation makes all the difference, and it starts long before the first truck shows up.")}
+    for i, s_ in enumerate(SERVICES):
+        inc = "".join(f"<li>{ic('check')}<span>{E(x)}</span></li>" for x in s_.get("includes", []))
+        secs += f'''<section class="svc svc-band {tones[i % len(tones)]} rv" id="{s_["slug"]}"><div class="wrap svc-in"><div class="svc-ph">{img(s_["photo"], alt=s_["name"])}<span class="svc-num" aria-hidden="true">{i+1:02d}</span></div><div class="svc-tx">
+<p class="kicker">Service {i+1:02d}</p><h2>{E(s_["name"])}</h2>{"".join(f"<p>{E(p)}</p>" for p in s_.get("body", []))}{f"<ul class=inc>{inc}</ul>" if inc else ""}
+<div class="row">{btn("Call "+PHONE, TEL, "phone", "btn")}{btn("Text Mike", "sms:+19047389246", None, "btn btn-ghost")}</div></div></div></section>'''
+        if i in bands: secs += bands[i]
+    hero_k = next((k for k in [ABOUT_PHOTO] + GALLERY if k not in [s_["photo"] for s_ in SERVICES] + ["p01", "p20"]), ABOUT_PHOTO)
+    chips = "".join(f'<a class="svc-chip" href="#{x["slug"]}">{E(x["name"])}</a>' for x in SERVICES)
+    body = (phero("Services", "What we do", f"{E(SHORT)} services in {E(CITY)}, {REGION}.", hero_k) + tape_strip(MARQUEE or [x["name"] for x in SERVICES])
+            + f'<nav class="svc-jump tone-dark" aria-label="Services on this page"><div class="wrap">{chips}</div></nav>' + secs + cta_band())
+    sch = [{"@context": "https://schema.org", "@type": "Service", "name": s_["name"], "description": s_["short"], "provider": {"@type": TYPE, "name": NAME}} for s_ in SERVICES]
     return doc("services.html", f"Services | {SHORT}", f"{TRADE.title()} services from {SHORT} in {CITY}, {REGION}.", body, sch, [("Services", "services.html")])
 
 def svc_page(s):
@@ -60,13 +79,17 @@ def about():
     hk = next(k for k in GALLERY + [HERO] if k != ABOUT_PHOTO)
     areas = f'<h2>Where we work</h2><ul class="areas">{"".join(f"<li>{E(a)}</li>" for a in AREAS)}</ul>' if AREAS else ""
     body = (phero("About", f"About {E(SHORT)}", E(KICKER), hk) +
-            f'<section class="sec"><div class="wrap two"><div class="prose rv">{"".join(f"<p>{E(p)}</p>" for p in ABOUT)}{areas}</div>'
-            f'<div class="frame rv">{img(ABOUT_PHOTO, alt="")}</div></div></section>' + (review_band() if REVIEWS else "") + cta_band())
+            f'<section class="sec tone-light"><div class="wrap two"><div class="prose rv">{"".join(f"<p>{E(p)}</p>" for p in ABOUT)}{areas}</div>'
+            f'<div class="frame rv">{img(ABOUT_PHOTO, alt="")}</div></div></section>'
+            + photo_band("p05", "On the job", "Proud of the work we do.", "From early mornings to long days on the jobsite, our crew shows up and puts in the work.")
+            + ('<section class="sec tone-dark"><div class="wrap two">' + sec_h("How it works", "The process") + '<ol class="tl" data-tl><span class="tl-fill" aria-hidden="true"></span>'
+               + "".join(f'<li class="rv"><span class="dot"></span><h3>{E(t)}</h3><p>{E(x)}</p></li>' for t, x in PROCESS) + '</ol></div></section>' if PROCESS else "")
+            + tape_strip(MARQUEE or [x["name"] for x in SERVICES]) + (review_band() if REVIEWS else "") + cta_band())
     return doc("about.html", f"About | {SHORT}", (ABOUT[0] if ABOUT else LEDE)[:155], body, crumb=[("About", "about.html")])
 
 def gallery():
     items = "".join(f'<button class="g-it rv" data-full="img/{k}-{DIMS.get(k,{}).get("widths",[1600])[-1]}.webp" aria-label="Open photo {i+1}">{img(k, "(max-width:800px) 46vw, 24vw")}</button>' for i, k in enumerate(GALLERY[1:]))
-    body = phero("Gallery", "Our work", "Real photos of real jobs.", GALLERY[0]) + f'<section class="sec"><div class="wrap"><div class="gal">{items}</div></div></section>' + cta_band()
+    body = phero("Gallery", "Our work", "Real photos of real jobs.", GALLERY[0]) + tape_strip(MARQUEE or [x["name"] for x in SERVICES]) + f'<section class="sec tone-dark gal-sec"><div class="wrap"><div class="gal">{items}</div></div></section>' + photo_band("p01", "Free estimates", "Ready to get your project on the schedule?") + cta_band()
     return doc("gallery.html", f"Gallery | {SHORT}", f"Photos of {SHORT}'s work in {CITY}, {REGION}.", body, crumb=[("Gallery", "gallery.html")])
 
 def reviews():
@@ -81,7 +104,11 @@ def faq():
     qs = "".join(f'<details class="rv"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
     hk = GALLERY[-2] if len(GALLERY) > 1 else HERO
     sch = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
-    body = phero("FAQ", "Questions, answered", "", hk) + f'<section class="sec"><div class="wrap faq">{qs}</div></section>' + cta_band()
+    steps = "".join(f'<li class="rv"><span class="dot"></span><h3>{E(t)}</h3><p>{E(x)}</p></li>' for t, x in PROCESS)
+    body = (phero("FAQ", "Questions, answered", "", hk) + tape_strip(MARQUEE or [x["name"] for x in SERVICES])
+            + f'<section class="sec tone-light"><div class="wrap faq">{qs}</div></section>'
+            + (f'<section class="sec tone-dark"><div class="wrap two">{sec_h("How it works", "The process")}<ol class="tl" data-tl><span class="tl-fill" aria-hidden="true"></span>{steps}</ol></div></section>' if PROCESS else "")
+            + photo_band("p20", "Still have a question?", "Call or text Mike for a free estimate.") + cta_band())
     return doc("faq.html", f"FAQ | {SHORT}", f"Answers to common questions about {SHORT}.", body, sch, [("FAQ", "faq.html")])
 
 def contact():
@@ -95,7 +122,10 @@ def contact():
     q = f"{ADDRESS['street']}, {ADDRESS['city']}, {ADDRESS['region']}" if ADDRESS else f"{CITY}, {REGION}"
     mp = f'<iframe class="map" title="Map" loading="lazy" src="https://maps.google.com/maps?cid={CID}&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>' if CID else ""
     hk = GALLERY[1] if len(GALLERY) > 2 else HERO
-    body = phero("Contact", f"Talk to {E(SHORT)}", "", hk) + f'<section class="sec"><div class="wrap two">{info}{form}</div></section><div class="wrap">{mp}</div>'
+    body = (phero("Contact", f"Talk to {E(SHORT)}", "", hk) + tape_strip(MARQUEE or [x["name"] for x in SERVICES])
+            + f'<section class="sec tone-light"><div class="wrap two">{info}{form}</div></section>'
+            + (f'<section class="map-sec tone-dark"><div class="wrap">{mp}</div></section>' if mp else "")
+            + photo_band("p01", "Free estimates", "Driveways, sidewalks, patios, curbs and flatwork."))
     return doc("contact.html", f"Contact | {SHORT}", f"Call {SHORT} at {PHONE}.", body, crumb=[("Contact", "contact.html")])
 
 def notfound():

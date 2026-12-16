@@ -125,7 +125,7 @@ h1,h2,h3,.wordmark{letter-spacing:.01em;font-weight:800}
 /* control-joint grid: saw-cut lines like a finished slab */
 .sec-dark,.cta,.phero::after,.mm-pour{background-image:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);background-size:180px 180px}
 .phero::after{content:"";position:absolute;inset:0;pointer-events:none}
-.sec:not(.sec-dark):not(.mm-pour){background-color:var(--paper);background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.sec:not(.sec-dark):not(.mm-pour):not(.tone-dark){background-color:var(--paper);background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
 /* safety-tape edge on the marquee */
 .marq{position:relative;border-block:6px solid transparent;border-image:repeating-linear-gradient(45deg,#111 0 14px,var(--accent) 14px 28px) 6}
 .card{border-bottom:5px solid var(--accent)}
@@ -166,3 +166,58 @@ h1,h2,h3,.wordmark{letter-spacing:.01em;font-weight:800}
 
 
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== r3: uniform gallery grid + varied inner-page sections ===== */
+.gal{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g-it{margin:0;border-radius:0;aspect-ratio:4/3;background:#222}
+.g-it img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.gal-sec{background-color:#17181b}
+@media (max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card img,.svc-ph img,.frame img{aspect-ratio:4/3;object-fit:cover;width:100%}
+/* section tones */
+.tone-light{background-color:var(--paper);color:var(--text);background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.tone-dark{background-color:var(--bg);color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);background-size:180px 180px}
+.tone-tex{background-color:#d6d3cc;color:var(--text);background-image:radial-gradient(rgba(0,0,0,.09) 1.2px,transparent 1.8px),radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.6px),linear-gradient(rgba(0,0,0,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.06) 2px,transparent 2px);background-size:9px 9px,13px 13px,220px 220px,220px 220px}
+.tone-orange{background-color:var(--accent);color:#141414;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.07) 0 2px,transparent 2px 18px)}
+.tone-dark .tl::before{background:rgba(255,255,255,.16)}.tone-dark .tl .dot{background:var(--bg)}
+.tone-dark .btn-ghost,.tone-orange .btn-ghost{color:inherit}
+/* services page */
+.svcs{display:block;padding:0}
+.svc-band{padding:clamp(56px,8vw,104px) 0;position:relative;overflow:hidden}
+.svc-band .svc-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.svc-band:nth-of-type(even) .svc-ph{order:2}
+.svc-band .svc-ph{position:relative}
+.svc-band .svc-ph img{box-shadow:0 26px 50px rgba(0,0,0,.28);border-bottom:6px solid var(--accent)}
+.svc-num{position:absolute;left:-10px;top:-34px;font:800 clamp(4rem,9vw,8rem)/1 var(--fd);color:transparent;-webkit-text-stroke:2px var(--accent);opacity:.9;pointer-events:none}
+.svc-band:nth-of-type(even) .svc-num{left:auto;right:-10px}
+.tone-orange .svc-num{-webkit-text-stroke-color:#141414;opacity:.35}
+.tone-orange .kicker{color:#141414}
+.tone-orange .btn{background:#141414;border-color:#141414;color:#fff}
+.tone-orange .btn-ghost{background:transparent;color:#141414;border-color:#141414}
+.svc-band h2{font-size:clamp(2.4rem,5vw,4.2rem)}
+.svc-jump{padding:22px 0;border-bottom:6px solid transparent;border-image:repeating-linear-gradient(45deg,#111 0 14px,var(--accent) 14px 28px) 6}
+.svc-jump .wrap{display:flex;flex-wrap:wrap;gap:10px}
+.svc-chip{padding:.55em 1.1em;border:1px solid rgba(255,255,255,.25);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .25s,color .25s}
+.svc-chip:hover,.svc-chip:focus-visible{background:var(--accent);color:#111}
+/* full-bleed photo bands */
+.pband{position:relative;min-height:62vh;display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--bg);border-block:6px solid transparent;border-image:repeating-linear-gradient(45deg,#111 0 14px,var(--accent) 14px 28px) 6}
+.pband-bg{position:absolute;inset:-8% 0}.pband-bg img{width:100%;height:100%;object-fit:cover}
+.pband-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,12,.85),rgba(10,11,12,.35) 60%,rgba(10,11,12,.15)),linear-gradient(0deg,rgba(10,11,12,.6),transparent 60%)}
+.pband-in{position:relative;padding:clamp(60px,9vw,120px) 0}
+.pband h2{font-size:clamp(2.2rem,5.4vw,4.6rem);max-width:18ch}.pband p{max-width:52ch;opacity:.9}
+.map-sec{padding:clamp(40px,6vw,80px) 0}
+@media (max-width:820px){.svc-band .svc-in{grid-template-columns:minmax(0,1fr)}.svc-band:nth-of-type(even) .svc-ph{order:0}.svc-num{top:-22px;font-size:4.2rem}.pband{min-height:52vh}}
+
+.svc.svc-band{display:block}
+section.sec.tone-dark,section.map-sec.tone-dark{background-color:var(--bg);color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);background-size:180px 180px}
+.sec.tone-light{background-color:var(--paper);color:var(--text)}
+.svc-band .svc-ph img{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+
+/* intro handoff: hero stays still and hidden-text until the intro layer is removed */
+html.intro-on .hero-bg img{animation-play-state:paused}
+html.intro-on .hero .rv{opacity:0;transform:translateY(28px)}
+html.intro-on .hero .split .w>span{transform:translateY(105%)}
+/* intro handoff: the logo is wiped away by the screed together with the concrete (its fill-mode animation otherwise kept it opaque over the hero) */
+.intro-pour.go .intro-mark{animation:none;opacity:1;clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+html.intro-on .hero-in>*{opacity:0}
+.hero-in>*{transition:opacity .7s ease .1s}
