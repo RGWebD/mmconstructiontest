@@ -1,0 +1,236 @@
+{
+ "p01": {
+  "w": 2000,
+  "h": 1500,
+  "widths": [
+   800,
+   1600,
+   2000
+  ],
+  "alt": "Freshly finished curved concrete driveway leading up to a home",
+  "src": "raw/02.jpg"
+ },
+ "p02": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "New concrete slab poured beside a paver patio",
+  "src": "raw/fb23.jpg"
+ },
+ "p03": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "New concrete sidewalk curving past a landscaped front yard",
+  "src": "raw/fb05.jpg"
+ },
+ "p04": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "New concrete front walkway leading to a brick home",
+  "src": "raw/fb06.jpg"
+ },
+ "p05": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "Fresh concrete sidewalk running along a residential lot",
+  "src": "raw/fb07.jpg"
+ },
+ "p06": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "Concrete curb formed along a roadway with safety cones",
+  "src": "raw/fb02.jpg"
+ },
+ "p07": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "Concrete curb wrapping a backyard patio area",
+  "src": "raw/fb03.jpg"
+ },
+ "p08": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "Slab area formed and lined with vapor barrier before the pour",
+  "src": "raw/fb04.jpg"
+ },
+ "p09": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   800,
+   1600,
+   2048
+  ],
+  "alt": "New concrete slab along the side of a home",
+  "src": "raw/fb09.jpg"
+ },
+ "p10": {
+  "w": 1536,
+  "h": 2048,
+  "widths": [
+   800,
+   1536
+  ],
+  "alt": "Fresh concrete flatwork finished under work lights",
+  "src": "raw/fb10.jpg"
+ },
+ "p11": {
+  "w": 800,
+  "h": 1734,
+  "widths": [
+   800
+  ],
+  "alt": "Long new concrete driveway leading to a home",
+  "src": "raw/fb17.jpg"
+ },
+ "p12": {
+  "w": 800,
+  "h": 1734,
+  "widths": [
+   800
+  ],
+  "alt": "Curved concrete driveway approach through the pines",
+  "src": "raw/fb18.jpg"
+ },
+ "p13": {
+  "w": 800,
+  "h": 1734,
+  "widths": [
+   800
+  ],
+  "alt": "Concrete driveway extension beside an existing drive",
+  "src": "raw/fb19.jpg"
+ },
+ "p14": {
+  "w": 800,
+  "h": 1734,
+  "widths": [
+   800
+  ],
+  "alt": "New concrete sidewalk running along a property line",
+  "src": "raw/fb20.jpg"
+ },
+ "p15": {
+  "w": 800,
+  "h": 1254,
+  "widths": [
+   800
+  ],
+  "alt": "Fresh concrete pour on a job site with the crew truck behind",
+  "src": "raw/fb21.jpg"
+ },
+ "p16": {
+  "w": 1536,
+  "h": 2048,
+  "widths": [
+   800,
+   1536
+  ],
+  "alt": "New concrete sidewalk sections curing behind caution tape",
+  "src": "raw/fb22.jpg"
+ },
+ "p17": {
+  "w": 1536,
+  "h": 2048,
+  "widths": [
+   800,
+   1536
+  ],
+  "alt": "Concrete sidewalk ramp with a detectable warning pad",
+  "src": "raw/fb24.jpg"
+ },
+ "p18": {
+  "w": 1536,
+  "h": 2048,
+  "widths": [
+   800,
+   1536
+  ],
+  "alt": "New concrete sidewalk section beside a parking area",
+  "src": "raw/fb25.jpg"
+ },
+ "p19": {
+  "w": 1536,
+  "h": 2048,
+  "widths": [
+   800,
+   1536
+  ],
+  "alt": "Freshly poured concrete sidewalk corner",
+  "src": "raw/fb26.jpg"
+ },
+ "p20": {
+  "w": 2000,
+  "h": 1500,
+  "widths": [
+   800,
+   1600,
+   2000
+  ],
+  "alt": "Large new concrete slab on a cleared lot",
+  "src": "raw/03.jpg"
+ },
+ "p21": {
+  "w": 2000,
+  "h": 1500,
+  "widths": [
+   800,
+   1600,
+   2000
+  ],
+  "alt": "Concrete pad with painted circle markings",
+  "src": "raw/01.jpg"
+ },
+ "b01": {
+  "w": 800,
+  "h": 1109,
+  "widths": [
+   800
+  ],
+  "alt": "Gravel driveway before the job",
+  "src": "raw/ba_before.jpg"
+ },
+ "b02": {
+  "w": 800,
+  "h": 1344,
+  "widths": [
+   800
+  ],
+  "alt": "Finished driveway with new concrete borders",
+  "src": "raw/ba_after.jpg"
+ }
+}
