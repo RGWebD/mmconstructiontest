@@ -155,8 +155,8 @@ h1,h2,h3,.wordmark{letter-spacing:.01em;font-weight:800}
 @media (max-width:800px){.mm-pour-in{grid-template-columns:minmax(0,1fr)}.mm-ba{aspect-ratio:4/5;max-width:100%}.mm-stages li{font-size:.95rem}}
 /* themed intro: concrete pours in, screed board wipes it off */
 .intro-pour .intro-b{inset:0;background:#0d0e0f}
-.intro-pour .intro-a{inset:0;background:#7d7f81 radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.5px) 0 0/6px 6px;clip-path:polygon(0 0,100% 0,100% 0,0 0);animation:mmpour .9s .15s cubic-bezier(.5,0,.3,1) forwards}
-@keyframes mmpour{60%{clip-path:polygon(0 0,100% 0,100% 88%,70% 96%,40% 90%,0 98%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.intro-pour .intro-a{inset:0;background:#7d7f81 radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.5px) 0 0/6px 6px;clip-path:inset(0 0 0 0);animation:mmpour .9s .15s cubic-bezier(.5,0,.3,1) backwards}
+@keyframes mmpour{from{clip-path:inset(0 0 100% 0)}60%{clip-path:polygon(0 0,100% 0,100% 88%,70% 96%,40% 90%,0 98%)}to{clip-path:inset(0 0 0 0)}}
 .intro-pour .intro-mark{z-index:2}
 .intro-pour .intro-line{top:0;bottom:0;left:0;width:22px;height:auto;transform:translateX(-40px);background:linear-gradient(90deg,#8a5a2b,#c38a4d 40%,#8a5a2b);box-shadow:0 0 40px rgba(242,106,27,.6);animation:none;z-index:3}
 .intro-pour.go .intro-line{opacity:1;transform:translateX(102vw);transition:transform 1s cubic-bezier(.77,0,.18,1)}
@@ -218,6 +218,10 @@ html.intro-on .hero-bg img{animation-play-state:paused}
 html.intro-on .hero .rv{opacity:0;transform:translateY(28px)}
 html.intro-on .hero .split .w>span{transform:translateY(105%)}
 /* intro handoff: the logo is wiped away by the screed together with the concrete (its fill-mode animation otherwise kept it opaque over the hero) */
+.intro-pour .intro-mark{clip-path:inset(0 0 0 0)}
 .intro-pour.go .intro-mark{animation:none;opacity:1;clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+/* handoff: the screed leaves the right edge in the last part of its travel instead of parking there until the intro is removed */
+.intro-pour.go .intro-line{animation:mmlineout 1s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes mmlineout{0%,86%{opacity:1}100%{opacity:0}}
 html.intro-on .hero-in>*{opacity:0}
 .hero-in>*{transition:opacity .7s ease .1s}
